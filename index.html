@@ -72,36 +72,36 @@ button:hover {
 
 <div class="container">
 
-    <h1>Test de Conocimientos</h1>
+    <h1>Test sobre qué libro es más para ti</h1>
 
     <form id="quiz">
 
         <div class="question">
-            <p>1. ¿Qué prefieres hacer en tu tiempo libre?</p>
-            <label><input type="radio" name="q1" value="A"> Leer</label>
-            <label><input type="radio" name="q1" value="B"> Salir con amigos</label>
-            <label><input type="radio" name="q1" value="C"> Hacer deporte</label>
+            <p>1. ¿Cuánto ha sido el promedio de horas que dedicas a leer al mes?</p>
+            <label><input type="radio" name="q1" value="A"> 5 a 10 horas</label>
+            <label><input type="radio" name="q1" value="B"> 1 a 4 horas</label>
+            <label><input type="radio" name="q1" value="C"> Menos de 1 hora</label>
         </div>
 
         <div class="question">
-            <p>2. ¿Qué te describe mejor?</p>
-            <label><input type="radio" name="q2" value="A"> Analítico</label>
-            <label><input type="radio" name="q2" value="B"> Creativo</label>
-            <label><input type="radio" name="q2" value="C"> Competitivo</label>
+            <p>2. ¿Cuál de estos temas te interesa más?</p>
+            <label><input type="radio" name="q2" value="A"> Ciencia y tecnología</label>
+            <label><input type="radio" name="q2" value="B"> Arte y cultura</label>
+            <label><input type="radio" name="q2" value="C"> Deportes y entretenimiento</label>
         </div>
 
         <div class="question">
-            <p>3. ¿Cuál sería tu trabajo ideal?</p>
-            <label><input type="radio" name="q3" value="A"> Investigador</label>
-            <label><input type="radio" name="q3" value="B"> Diseñador</label>
-            <label><input type="radio" name="q3" value="C"> Gerente comercial</label>
+            <p>3. ¿Cuál palabra te describe mejor?</p>
+            <label><input type="radio" name="q3" value="A"> Curioso</label>
+            <label><input type="radio" name="q3" value="B"> Creativo</label>
+            <label><input type="radio" name="q3" value="C"> Espontáneo</label>
         </div>
 
         <div class="question">
-            <p>4. ¿Qué valueas más?</p>
-            <label><input type="radio" name="q4" value="A"> Conocimiento</label>
-            <label><input type="radio" name="q4" value="B"> Innovación</label>
-            <label><input type="radio" name="q4" value="C"> Resultados</label>
+            <p>4. ¿Qué tan lindo te parezco?</p>
+            <label><input type="radio" name="q4" value="A"> Increíblemente lindo 😍</label>
+            <label><input type="radio" name="q4" value="B"> Muy lindo 😊</label>
+             <label><input type="radio" name="q4" value="C"> Guapo pero humilde 😎</label>
         </div>
 
         <button type="button" onclick="calificar()">
@@ -142,24 +142,24 @@ function calificar() {
     let resultadoFinal = "";
     let descripcion = "";
 
-    if (perfilA >= perfilB && perfilA >= perfilC) {
+if (perfilA >= perfilB && perfilA >= perfilC) {
 
-        resultadoFinal = "OPCIÓN A";
-        descripcion =
-            "Tu perfil es analítico, estructurado y orientado al conocimiento.";
+    resultadoFinal = "LECTOR APASIONADO";
+    descripcion =
+        "Disfrutas aprender cosas nuevas, investigas por tu cuenta y dedicas tiempo a la lectura.";
 
-    } else if (perfilB >= perfilA && perfilB >= perfilC) {
+} else if (perfilB >= perfilA && perfilB >= perfilC) {
 
-        resultadoFinal = "OPCIÓN B";
-        descripcion =
-            "Tu perfil es creativo, innovador y orientado a las ideas.";
+    resultadoFinal = "CREATIVO";
+    descripcion =
+        "Te atraen las ideas originales, la innovación y las expresiones artísticas.";
 
-    } else {
+} else {
 
-        resultadoFinal = "OPCIÓN C";
-        descripcion =
-            "Tu perfil es dinámico, competitivo y orientado a resultados.";
-    }
+    resultadoFinal = "ESPÍRITU LIBRE";
+    descripcion =
+        "Prefieres experiencias prácticas, entretenimiento y actividades dinámicas.";
+}
 
     const resultado = document.getElementById("resultado");
 
