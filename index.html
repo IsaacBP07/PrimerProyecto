@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Evaluación</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.question {
+    margin-bottom: 25px;
+}
+
+.question p {
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #0078d4;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005fa3;
+}
+
+#resultado {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Test de Conocimientos</h1>
+
+    <form id="quiz">
+
+        <div class="question">
+            <p>1. ¿Cuál es la capital de Colombia?</p>
+            <label><input type="radio" name="q1" value="0"> Medellín</label>
+            <label><input type="radio" name="q1" value="1"> Bogotá</label>
+            <label><input type="radio" name="q1" value="0"> Cali</label>
+        </div>
+
+        <div class="question">
+            <p>2. ¿Qué lenguaje utiliza Pandas?</p>
+            <label><input type="radio" name="q2" value="1"> Python</label>
+            <label><input type="radio" name="q2" value="0"> Java</label>
+            <label><input type="radio" name="q2" value="0"> C#</label>
+        </div>
+
+        <div class="question">
+            <p>3. ¿Cuánto es 5 + 7?</p>
+            <label><input type="radio" name="q3" value="0"> 10</label>
+            <label><input type="radio" name="q3" value="0"> 11</label>
+            <label><input type="radio" name="q3" value="1"> 12</label>
+        </div>
+
+        <button type="button" onclick="calificar()">
+            Finalizar Test
+        </button>
+
+    </form>
+
+    <div id="resultado"></div>
+
+</div>
+
+<script>
+function calificar() {
+
+    let total = 0;
+    let preguntas = ["q1","q2","q3"];
+
+    for(let pregunta of preguntas){
+
+        let seleccion = document.querySelector(
+            `input[name="${pregunta}"]:checked`
+        );
+
+        if(seleccion){
+            total += Number(seleccion.value);
+        }
+    }
+
+    let porcentaje = (total / preguntas.length) * 100;
+
+    let resultado = document.getElementById("resultado");
+
+    resultado.style.display = "block";
+
+    resultado.innerHTML =
+        `Puntaje: ${total}/${preguntas.length}<br>
+         Resultado: ${porcentaje.toFixed(0)}%`;
+
+    if(porcentaje >= 70){
+        resultado.style.background = "#d4edda";
+        resultado.style.color = "#155724";
+    }else{
+        resultado.style.background = "#f8d7da";
+        resultado.style.color = "#721c24";
+    }
+}
+</script>
+
+</body>
+</html>
