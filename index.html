@@ -86,22 +86,22 @@ button:hover {
         <div class="question">
             <p>2. ¿Cuál de estos temas te interesa más?</p>
             <label><input type="radio" name="q2" value="A"> Ciencia y tecnología</label>
-            <label><input type="radio" name="q2" value="B"> Arte y cultura</label>
-            <label><input type="radio" name="q2" value="C"> Deportes y entretenimiento</label>
+            <label><input type="radio" name="q2" value="B"> Literatura y filosofía</label>
+            <label><input type="radio" name="q2" value="C"> Ciencia ficción y fantasía</label>
         </div>
 
         <div class="question">
             <p>3. ¿Cuál palabra te describe mejor?</p>
-            <label><input type="radio" name="q3" value="A"> Curioso</label>
+            <label><input type="radio" name="q3" value="A"> Reflexivo</label>
             <label><input type="radio" name="q3" value="B"> Creativo</label>
-            <label><input type="radio" name="q3" value="C"> Espontáneo</label>
+            <label><input type="radio" name="q3" value="C"> Pragmático</label>
         </div>
 
         <div class="question">
             <p>4. ¿Qué tan lindo te parezco?</p>
             <label><input type="radio" name="q4" value="A"> Increíblemente lindo 😍</label>
             <label><input type="radio" name="q4" value="B"> Muy lindo 😊</label>
-             <label><input type="radio" name="q4" value="C"> Guapo pero humilde 😎</label>
+             <label><input type="radio" name="q4" value="C"> todas las enteriores</label>
         </div>
 
         <button type="button" onclick="calificar()">
@@ -144,21 +144,21 @@ function calificar() {
 
 if (perfilA >= perfilB && perfilA >= perfilC) {
 
-    resultadoFinal = "LECTOR APASIONADO";
+    resultadoFinal = "La muerte de ivan ilich";
     descripcion =
-        "Disfrutas aprender cosas nuevas, investigas por tu cuenta y dedicas tiempo a la lectura.";
+        "Te atraen los temas profundos, la reflexión y la filosofía.";
 
 } else if (perfilB >= perfilA && perfilB >= perfilC) {
 
-    resultadoFinal = "CREATIVO";
+    resultadoFinal = "rebelion en la granja";
     descripcion =
-        "Te atraen las ideas originales, la innovación y las expresiones artísticas.";
+        "Te interesa la política, la sociedad y los mensajes ocultos en las historias.";
 
 } else {
 
-    resultadoFinal = "ESPÍRITU LIBRE";
+    resultadoFinal = "farenheit 451";
     descripcion =
-        "Prefieres experiencias prácticas, entretenimiento y actividades dinámicas.";
+        "Te gustan las historias de ciencia ficción, la tecnología y los mundos futuristas.";
 }
 
     const resultado = document.getElementById("resultado");
